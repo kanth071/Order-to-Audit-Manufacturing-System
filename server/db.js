@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const { DatabaseSync } = require('node:sqlite');
 const { roundHalfUp } = require('./utils/math');
 
-const DEFAULT_DB_PATH = path.join(__dirname, '..', 'data', 'factory.db');
+const DEFAULT_DB_PATH = process.env.VERCEL
+  ? '/tmp/factory.db'
+  : path.join(__dirname, '..', 'data', 'factory.db');
 
 let _db = null;
 

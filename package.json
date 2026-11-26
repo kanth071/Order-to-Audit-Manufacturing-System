@@ -1,6 +1,9 @@
 {
   "name": "order-to-audit-food-mfg",
   "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "Order-to-Audit System for a Small South Indian Snack Manufacturer (NIT Trichy Internship)",
   "main": "server/index.js",
   "scripts": {

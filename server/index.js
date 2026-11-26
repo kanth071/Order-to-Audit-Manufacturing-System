@@ -19,14 +19,22 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Ensure DB is initialized and seeded on first run
+// Ensure DB is initialized and seeded on first run (including serverless cold starts)
+let seeded = false;
 function ensureSeeded() {
+  if (seeded) return;
   const db = getDb();
   const count = db.prepare('SELECT COUNT(*) AS cnt FROM users').get().cnt;
   if (count === 0) {
     resetAndSeed(db);
   }
+  seeded = true;
 }
+
+app.use('/api', (req, res, next) => {
+  ensureSeeded();
+  next();
+});
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
